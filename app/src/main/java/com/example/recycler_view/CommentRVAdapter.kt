@@ -1,4 +1,4 @@
-package com.example.recyclerview
+package com.example.recycler_view
 
 
 
@@ -8,17 +8,14 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
-
 class CommentRvAdapter(private val comments: List<Comment>) :
     RecyclerView.Adapter<CommentRvAdapter.CommentViewHolder>() {
-
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CommentViewHolder {
         val itemView = LayoutInflater.from(parent.context)
             .inflate(R.layout.comment_list_item, parent, false)
         return CommentViewHolder(itemView)
     }
-
 
     override fun onBindViewHolder(holder: CommentViewHolder, position: Int) {
         val currentComment = comments[position]
@@ -27,9 +24,7 @@ class CommentRvAdapter(private val comments: List<Comment>) :
         holder.tvCommentBody.text = currentComment.body
     }
 
-
     override fun getItemCount() = comments.size
-
 
     class CommentViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvCommentName: TextView = itemView.findViewById(R.id.tvCommentName)
@@ -37,4 +32,3 @@ class CommentRvAdapter(private val comments: List<Comment>) :
         val tvCommentBody: TextView = itemView.findViewById(R.id.tvCommentBody)
     }
 }
-

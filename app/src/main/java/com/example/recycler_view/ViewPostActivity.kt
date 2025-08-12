@@ -1,4 +1,4 @@
-package com.example.recyclerview
+package com.example.recycler_view
 
 
 
@@ -14,11 +14,9 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
-
 class ViewPostActivity : AppCompatActivity() {
     private var postId = 0
     private lateinit var rvComments: RecyclerView
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +32,6 @@ class ViewPostActivity : AppCompatActivity() {
         }
     }
 
-
     override fun onResume() {
         super.onResume()
         rvComments = findViewById(R.id.rvComments)
@@ -42,7 +39,6 @@ class ViewPostActivity : AppCompatActivity() {
         fetchComments()
         Toast.makeText(this, "Post ID: $postId", Toast.LENGTH_SHORT).show()
     }
-
 
     private fun fetchComments() {
         val retrofit = ApiClient.buildApiClient(ApiInterface::class.java)
@@ -58,10 +54,14 @@ class ViewPostActivity : AppCompatActivity() {
                 }
             }
 
-
             override fun onFailure(call: Call<List<Comment>>, t: Throwable) {
                 Toast.makeText(this@ViewPostActivity, "Failure: ${t.message}", Toast.LENGTH_LONG).show()
             }
         })
     }
 }
+
+
+
+
+

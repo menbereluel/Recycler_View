@@ -1,4 +1,4 @@
-package com.example.recyclerview
+package com.example.recycler_view
 
 
 data class Comment(
@@ -8,4 +8,3 @@ data class Comment(
     val email: String,
     val body: String
 )
-

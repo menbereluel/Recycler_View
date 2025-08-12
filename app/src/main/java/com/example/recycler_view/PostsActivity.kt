@@ -1,4 +1,5 @@
-package com.example.recyclerview
+package com.example.recycler_view
+
 
 import android.os.Bundle
 import android.widget.Toast
@@ -13,13 +14,12 @@ import retrofit2.Callback
 import retrofit2.Response
 
 
-
-class PostActivity : AppCompatActivity() {
-    private lateinit var rvPosts: RecyclerView
+class PostsActivity : AppCompatActivity() {
+    lateinit var rvPost: RecyclerView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_posts)
+        setContentView(R.layout.activity_post)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -29,28 +29,29 @@ class PostActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        rvPosts = findViewById(R.id.rvPost)
-        rvPosts.layoutManager = LinearLayoutManager(this)
+        rvPost = findViewById(R.id.rvPost)
+        rvPost.layoutManager = LinearLayoutManager(this)
         fetchPosts()
-
-
-
+        Toast.makeText(this,"A piece of toast", Toast.LENGTH_LONG).show()
     }
-    fun fetchPosts(){
-        val retrofit= ApiClient.buildApiClient(ApiInterface::class.java)
-        val request=retrofit.getPosts()
+
+    fun fetchPosts() {
+        val retrofit = ApiClient.buildApiClient(ApiInterface::class.java)
+        val request = retrofit.getPosts()
         request.enqueue(object : Callback<List<Post>> {
             override fun onResponse(
                 call: Call<List<Post>?>,
                 response: Response<List<Post>?>
             ) {
-                if(response.isSuccessful){
-//                obtain and display posts
-                    val posts=response.body()!!
-                    val postsAdapter= PostRecycleAdapter(posts)
-                    rvPosts.adapter=postsAdapter
-                }else{
-                    Toast.makeText(baseContext, response.errorBody()?.string(), Toast.LENGTH_LONG).show()
+                if (response.isSuccessful) {
+//                    obtain ad display post
+                    val posts = response.body()!!
+                    val postAdapter = PostRVAdapter(baseContext,posts)
+
+                    rvPost.adapter = postAdapter
+                } else {
+                    Toast.makeText(baseContext, response.errorBody()?.string(), Toast.LENGTH_LONG)
+                        .show()
                 }
             }
 
@@ -60,6 +61,14 @@ class PostActivity : AppCompatActivity() {
             ) {
                 Toast.makeText(baseContext, t.message, Toast.LENGTH_LONG).show()
             }
+
         })
     }
 }
+//Global app context and activity context
+//context tells the environment we are on
+//the activity is dispalyed based on the activity u are living in
+//global-created from the moment you create teh app until you leave it
+//used to access resources so that you pass the context it knows where u at
+//activity is used to access databases
+//super class that tells where u currently are and tell you what is happening
